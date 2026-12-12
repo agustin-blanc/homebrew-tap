@@ -1,8 +1,8 @@
 class Hushbud < Formula
-  desc "Mute/unmute Google Meet by pressing your AirPods stem"
+  desc "Mute/unmute Google Meet in Chrome by pressing your AirPods stem"
   homepage "https://github.com/agustin-blanc/hushbud"
-  url "https://github.com/agustin-blanc/hushbud/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "a84111fe6830005db6fe388726c3bdbe6a5eb886c45d2ecf258dae5adb7b36ae"
+  url "https://github.com/agustin-blanc/hushbud/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "c52c334fbaff2873931e0eac907048c0c0c8d876c3e1bf065c7650dd057f1382"
   license "MIT"
   head "https://github.com/agustin-blanc/hushbud.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Hushbud < Formula
   def install
     system "bash", "build.sh"
     prefix.install "build/Hushbud.app"
-    prefix.install "extension" if File.directory?("extension")
+    prefix.install "extension"
   end
 
   def caveats
@@ -44,6 +44,6 @@ class Hushbud < Formula
   test do
     assert_path_exists prefix/"Hushbud.app/Contents/MacOS/Hushbud"
     system "codesign", "--verify", prefix/"Hushbud.app"
-    system prefix/"Hushbud.app/Contents/MacOS/Hushbud", "--selftest" if (prefix/"extension").exist?
+    system prefix/"Hushbud.app/Contents/MacOS/Hushbud", "--selftest"
   end
 end
