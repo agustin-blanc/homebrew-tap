@@ -1,21 +1,27 @@
 class Hushbud < Formula
   desc "Mute/unmute Google Meet in Chrome by pressing your AirPods stem"
   homepage "https://github.com/agustin-blanc/hushbud"
-  url "https://github.com/agustin-blanc/hushbud/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "411f141a6d65e57c49fea62384156570bc8eb84026a672fe581861648bdbe116"
+  # Built and signed by the project's GitHub Actions (its own certificate, so macOS
+  # keeps Hushbud's permissions across updates). HEAD builds from source instead.
+  url "https://github.com/agustin-blanc/hushbud/releases/download/v0.3.2/Hushbud-0.3.2.zip"
+  sha256 "68baf208fa73a03f18d19aae5851f06a3be9dd412fdc57bc8c4a956ff19e4475"
   license "MIT"
   head "https://github.com/agustin-blanc/hushbud.git", branch: "main"
 
   livecheck do
     url :stable
-    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_latest
   end
 
   depends_on macos: :sonoma
 
   def install
-    system "bash", "build.sh"
-    prefix.install "build/Hushbud.app"
+    if build.head?
+      system "bash", "build.sh"
+      prefix.install "build/Hushbud.app"
+    else
+      prefix.install "Hushbud.app"
+    end
     prefix.install "extension"
   end
 
@@ -52,6 +58,10 @@ class Hushbud < Formula
   test do
     assert_path_exists prefix/"Hushbud.app/Contents/MacOS/Hushbud"
     system "codesign", "--verify", prefix/"Hushbud.app"
+    unless head?
+      assert_match "certificate root = H\"4ba1304c68ae0079f8276390bdf5951bdf0fabae\"",
+                   shell_output("codesign --display --requirements - #{prefix}/Hushbud.app 2>&1")
+    end
     system prefix/"Hushbud.app/Contents/MacOS/Hushbud", "--selftest"
   end
 end
