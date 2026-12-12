@@ -21,18 +21,23 @@ class Hushbud < Formula
 
   def caveats
     <<~EOS
-      Hushbud has two parts: this app and a Chrome extension.
+      IMPORTANT: Hushbud needs its Chrome extension. The app alone does nothing.
 
       1. Start the app (it registers itself with Chrome):
            brew services start hushbud
-      2. Load the extension in Chrome: open chrome://extensions, turn on
-         Developer mode, click "Load unpacked" and pick:
-           #{opt_prefix}/extension
-         Then reload any open Google Meet tab.
 
-      Reading AirPods presses needs an administrator account on this Mac.
-      Live log:
-        tail -f ~/Library/Logs/Hushbud.log
+      2. Add the Chrome extension:
+         a. Copy its folder path:
+              echo -n "#{opt_prefix}/extension" | pbcopy
+         b. In Chrome, open chrome://extensions and turn on Developer mode.
+         c. Click "Load unpacked", press Cmd+Shift+G, paste and click Open.
+         d. Reload any open Google Meet tab.
+
+      3. Check: join a Meet call and press your AirPods stem.
+
+      Needs an administrator account on this Mac.
+      Help: https://github.com/agustin-blanc/hushbud#troubleshooting
+      Log:  tail -f ~/Library/Logs/Hushbud.log
     EOS
   end
 
