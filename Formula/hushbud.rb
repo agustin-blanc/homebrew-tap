@@ -16,21 +16,23 @@ class Hushbud < Formula
   def install
     system "bash", "build.sh"
     prefix.install "build/Hushbud.app"
+    prefix.install "extension" if File.directory?("extension")
   end
 
   def caveats
     <<~EOS
-      Grant Hushbud its permissions in System Settings > Privacy & Security:
-        Microphone, Accessibility and Automation (your browser + System Events).
-      If Hushbud is not listed under Accessibility, click +, press Cmd+Shift+G and paste:
-        #{opt_prefix}/Hushbud.app
+      Hushbud has two parts: this app and a Chrome extension.
 
+      1. Start the app (it registers itself with Chrome):
+           brew services start hushbud
+      2. Load the extension in Chrome: open chrome://extensions, turn on
+         Developer mode, click "Load unpacked" and pick:
+           #{opt_prefix}/extension
+         Then reload any open Google Meet tab.
+
+      Reading AirPods presses needs an administrator account on this Mac.
       Live log:
         tail -f ~/Library/Logs/Hushbud.log
-
-      After an upgrade, macOS may forget the Accessibility permission:
-      remove Hushbud from the list, add it again and run:
-        brew services restart hushbud
     EOS
   end
 
@@ -42,5 +44,6 @@ class Hushbud < Formula
   test do
     assert_path_exists prefix/"Hushbud.app/Contents/MacOS/Hushbud"
     system "codesign", "--verify", prefix/"Hushbud.app"
+    system prefix/"Hushbud.app/Contents/MacOS/Hushbud", "--selftest" if (prefix/"extension").exist?
   end
 end
