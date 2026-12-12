@@ -1,0 +1,25 @@
+name: brew test-bot
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-bot:
+    runs-on: macos-15
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Check tap syntax and style
+        run: brew test-bot --only-tap-syntax
+
+      - name: Build, test and audit formulae
+        run: |
+          for formula in Formula/*.rb; do
+            name="agustin-blanc/tap/$(basename "$formula" .rb)"
+            brew install --build-from-source "$name"
+            brew test "$name"
+            brew audit --strict --online "$name"
+          done
