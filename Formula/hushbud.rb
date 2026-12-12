@@ -1,8 +1,8 @@
 class Hushbud < Formula
   desc "Mute/unmute Google Meet in Chrome by pressing your AirPods stem"
   homepage "https://github.com/agustin-blanc/hushbud"
-  url "https://github.com/agustin-blanc/hushbud/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "c944a41d06546cdf70e4d1c357dd97b7409830d340f7e88cac9eb0f02211d7f8"
+  url "https://github.com/agustin-blanc/hushbud/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "4f0d6efb75b2c010b0e0029b3eb8f6998160fa650d45ce1949bb3e8e11c74c41"
   license "MIT"
   head "https://github.com/agustin-blanc/hushbud.git", branch: "main"
 
@@ -23,8 +23,9 @@ class Hushbud < Formula
     <<~EOS
       IMPORTANT: Hushbud needs its Chrome extension. The app alone does nothing.
 
-      1. Start the app (it registers itself with Chrome):
-           brew services start hushbud
+      1. Open the app (it lives in the menu bar and registers itself with Chrome):
+           open "#{opt_prefix}/Hushbud.app"
+         When it asks, choose "Open at Login".
 
       2. Add the Chrome extension:
          a. Copy its folder path:
@@ -35,9 +36,11 @@ class Hushbud < Formula
 
       3. Check: join a Meet call and press your AirPods stem.
 
+      After an upgrade, restart the app:
+        pkill -x Hushbud; open "#{opt_prefix}/Hushbud.app"
+
       Needs an administrator account on this Mac.
       Help: https://github.com/agustin-blanc/hushbud#troubleshooting
-      Log:  tail -f ~/Library/Logs/Hushbud.log
     EOS
   end
 
