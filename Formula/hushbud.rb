@@ -1,8 +1,8 @@
 class Hushbud < Formula
   desc "Mute/unmute Google Meet in Chrome by pressing your AirPods stem"
   homepage "https://github.com/agustin-blanc/hushbud"
-  url "https://github.com/agustin-blanc/hushbud/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "c52c334fbaff2873931e0eac907048c0c0c8d876c3e1bf065c7650dd057f1382"
+  url "https://github.com/agustin-blanc/hushbud/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "c944a41d06546cdf70e4d1c357dd97b7409830d340f7e88cac9eb0f02211d7f8"
   license "MIT"
   head "https://github.com/agustin-blanc/hushbud.git", branch: "main"
 
