@@ -20,7 +20,8 @@ class Hushbud < Formula
       system "bash", "build.sh"
       prefix.install "build/Hushbud.app"
     else
-      prefix.install "Hushbud.app"
+      # The zip holds only Hushbud.app, so Homebrew unpacks straight into it.
+      (prefix/"Hushbud.app").install "Contents"
     end
   end
 
