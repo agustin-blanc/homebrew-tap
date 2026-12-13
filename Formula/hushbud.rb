@@ -1,10 +1,10 @@
 class Hushbud < Formula
   desc "Mute/unmute Google Meet in Chrome by pressing your AirPods stem"
-  homepage "https://github.com/agustin-blanc/hushbud"
+  homepage "https://agustin-blanc.github.io/hushbud/"
   # Built and signed by the project's GitHub Actions (its own certificate, so macOS
   # keeps Hushbud's permissions across updates). HEAD builds from source instead.
-  url "https://github.com/agustin-blanc/hushbud/releases/download/v0.3.3/Hushbud-0.3.3.zip"
-  sha256 "f93d9b8025370f20e7fc8491796eda3027d83b36f5edda203012a1ab0c64f025"
+  url "https://github.com/agustin-blanc/hushbud/releases/download/v0.4.1/Hushbud-0.4.1.zip"
+  sha256 "80d19e25a43726f1b63b71616ef3046474aba57aa0574bdb4f40d6300b29545b"
   license "MIT"
   head "https://github.com/agustin-blanc/hushbud.git", branch: "main"
 
@@ -22,7 +22,6 @@ class Hushbud < Formula
     else
       prefix.install "Hushbud.app"
     end
-    prefix.install "extension"
   end
 
   def caveats
@@ -33,12 +32,9 @@ class Hushbud < Formula
            open "#{opt_prefix}/Hushbud.app"
          When it asks, choose "Open at Login".
 
-      2. Add the Chrome extension:
-         a. Copy its folder path:
-              echo -n "#{opt_prefix}/extension" | pbcopy
-         b. In Chrome, open chrome://extensions and turn on Developer mode.
-         c. Click "Load unpacked", press Cmd+Shift+G, paste and click Open.
-         d. Reload any open Google Meet tab.
+      2. Add the Chrome extension from the Chrome Web Store:
+           https://chromewebstore.google.com/detail/cigjdpdhaegbgcglpafncacgooejapjg
+         Click "Add to Chrome", then reload any open Google Meet tab.
 
       3. Check: join a Meet call and press your AirPods stem.
 
