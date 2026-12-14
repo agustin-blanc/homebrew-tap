@@ -3,8 +3,8 @@ class Hushbud < Formula
   homepage "https://agustin-blanc.github.io/hushbud/"
   # Built and signed by the project's GitHub Actions (its own certificate, so macOS
   # keeps Hushbud's permissions across updates). HEAD builds from source instead.
-  url "https://github.com/agustin-blanc/hushbud/releases/download/v0.4.1/Hushbud-0.4.1.zip"
-  sha256 "80d19e25a43726f1b63b71616ef3046474aba57aa0574bdb4f40d6300b29545b"
+  url "https://github.com/agustin-blanc/hushbud/releases/download/v0.5.0/Hushbud-0.5.0.zip"
+  sha256 "144c63579ff7f0ac5e8be17960b577ecb9815ed3678af9f5279057425a2fffb1"
   license "MIT"
   head "https://github.com/agustin-blanc/hushbud.git", branch: "main"
 
